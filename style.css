@@ -1,0 +1,223 @@
+/* --- Configurações Globais (Tema Escuro Minimalista) --- */
+:root {
+    --bg-color: #1a1a1a;
+    --surface-color: #2c2c2c;
+    --primary-text: #f0f0f0;
+    --secondary-text: #aaaaaa;
+    --border-color: #444;
+    --accent-color: #007bff;
+    --correct-color: #28a745;
+    --incorrect-color: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--primary-text);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+#app {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Tela de Dificuldade --- */
+#difficulty-screen {
+    text-align: center;
+    background-color: var(--surface-color);
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+#difficulty-screen h1 {
+    margin-bottom: 10px;
+}
+
+#difficulty-screen p {
+    margin-bottom: 20px;
+    color: var(--secondary-text);
+}
+
+#difficulty-select,
+#start-button {
+    font-size: 1rem;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--primary-text);
+    margin: 5px;
+    cursor: pointer;
+}
+
+#start-button {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+    transition: background-color 0.2s;
+}
+
+#start-button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Tela do Jogo --- */
+#game-container header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 20px;
+}
+
+/* --- (NOVO) Controles do Jogo --- */
+.game-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.game-controls button {
+    font-size: 0.9rem;
+    padding: 8px 15px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+    color: var(--primary-text);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.game-controls button:hover {
+    background-color: #333;
+}
+
+/* --- (NOVO) Container da Pontuação --- */
+#score-container {
+    position: relative; /* Para a animação de -5 */
+    text-align: center;
+}
+
+#score-display {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* --- (NOVO) Animação de Feedback de Pontuação --- */
+#score-feedback {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    margin-left: 10px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--incorrect-color);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    pointer-events: none; /* Impede que atrapalhe o clique */
+    width: 50px; /* Garante espaço */
+}
+
+#score-feedback.show {
+    opacity: 1;
+    transform: translateY(-20px);
+}
+
+/* --- Áreas de Itens e Drop --- */
+#source-box {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 100px;
+}
+
+#source-box h2 {
+    font-size: 1.2rem;
+    color: var(--secondary-text);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#item-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.item {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: grab;
+    transition: background-color 0.2s, opacity 0.2s;
+    user-select: none;
+}
+
+.item:hover {
+    background-color: #333;
+}
+
+.item.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+}
+
+#category-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.drop-zone {
+    background-color: var(--surface-color);
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 150px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.drop-zone h3 {
+    text-align: center;
+    color: var(--secondary-text);
+    margin-bottom: 15px;
+    pointer-events: none;
+}
+
+.drop-zone.hover {
+    background-color: #333;
+    border-color: var(--accent-color);
+}
+
+.drop-zone.correct {
+    background-color: rgba(40, 167, 69, 0.2);
+    border-color: var(--correct-color);
+}
+
+.drop-zone.incorrect {
+    background-color: rgba(220, 53, 69, 0.2);
+    border-color: var(--incorrect-color);
+}
+
+.hidden {
+    display: none;
+}

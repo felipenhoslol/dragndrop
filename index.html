@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de TI - Drag & Drop</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+    <div id="app">
+        <div id="difficulty-screen">
+            <h1>Jogo de Conhecimento de TI</h1>
+            <p>Arraste cada tecnologia para a categoria correta.</p>
+            <select id="difficulty-select">
+                <option value="facil">Fácil</option>
+                <option value="medio">Médio</option>
+                <option value="dificil">Difícil</option>
+            </select>
+            <button id="start-button">Começar</button>
+        </div>
+
+        <div id="game-container" class="hidden">
+            <header>
+                <div class="game-controls">
+                    <button id="home-button">Voltar ao Início</button>
+                    <button id="restart-button">Reiniciar</button>
+                </div>
+                
+                <div id="score-container">
+                    <div id="score-display">Pontuação: 100</div>
+                    <span id="score-feedback"></span>
+                </div>
+            </header>
+
+            <div id="source-box" class="container">
+                <h2>Tecnologias para organizar:</h2>
+                <div id="item-container">
+                    </div>
+            </div>
+
+            <div id="category-container">
+                <div class="drop-zone" data-category="lang">
+                    <h3>Linguagens de Programação</h3>
+                </div>
+                <div class="drop-zone" data-category="fw">
+                    <h3>Frameworks / Bibliotecas</h3>
+                </div>
+                <div class="drop-zone" data-category="db-r">
+                    <h3>Banco de Dados Relacional</h3>
+                </div>
+                <div class="drop-zone" data-category="db-nr">
+                    <h3>Banco de Dados Não Relacional</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
